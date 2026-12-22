@@ -1,4 +1,4 @@
-MATEMÁTICA EM MOVIMENTO - site da Professora Ana Cláudia
+MATEMÁTICA EM MOVIMENTO - site da Professora Ana Claudia
 
 Abrir: extraia o zip inteiro e abra o index.html.
 Publicar: envie a pasta para a Vercel, Netlify ou outra hospedagem.

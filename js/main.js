@@ -144,7 +144,7 @@ if (CONFIG.whatsapp) {
 function abrirContato(texto) {
   msg.value = texto; aviso.textContent = ""; janela.showModal();
 }
-$$("[data-contato]").forEach(b => b.addEventListener("click", () => abrirContato("Olá, professora Ana Cláudia!")));
+$$("[data-contato]").forEach(b => b.addEventListener("click", () => abrirContato("Olá, professora Ana Claudia!")));
 $("#fechar").onclick = () => janela.close();
 $("#enviar").onclick = async () => {
   if (CONFIG.whatsapp) return void open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg.value)}`, "_blank", "noopener");
