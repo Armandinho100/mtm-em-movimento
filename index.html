@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matemática em Movimento | Professora Ana Cláudia</title>
+<meta name="description" content="Materiais digitais para professores de surdos, famílias e estudantes, da professora Ana Cláudia.">
+<meta name="theme-color" content="#CB0023">
+<link rel="icon" href="img/simbolo.svg">
+<link rel="preload" href="fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="leitura" aria-hidden="true"><i></i></div>
+
+<header class="topo">
+  <div class="topo-in">
+    <a class="marca" href="#inicio"><img src="img/simbolo.svg" alt="" width="48" height="48"><span><strong>Matemática em Movimento</strong><small>Professora Ana Cláudia</small></span></a>
+    <nav class="abas" aria-label="Principal">
+      <a href="#inicio">Início</a><a href="#materiais">Materiais</a><a href="#jogos">Jogos</a><a href="#sobre">Sobre</a>
+      <span class="deslizante" aria-hidden="true"></span>
+    </nav>
+    <button class="btn btn-cheio topo-contato" data-contato>Falar com a professora</button>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu"><span></span><span></span><b class="sr">Menu</b></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" inert>
+  <a href="#inicio">Início</a><a href="#materiais">Materiais</a><a href="#jogos">Jogos</a><a href="#sobre">Sobre</a>
+  <button class="btn btn-claro" data-contato>Falar com a professora</button>
+</div>
+
+<main id="conteudo" tabindex="-1">
+
+<section class="pagina" id="p-inicio" data-titulo="Início">
+  <div class="capa">
+    <div class="capa-in">
+      <div class="capa-texto">
+        <h1>Aprender também se vê.</h1>
+        <p>Atividades e materiais digitais de Matemática e Libras para quem ensina, cria e aprende junto com pessoas surdas.</p>
+        <div class="acoes">
+          <a class="btn btn-claro" href="#materiais">Ver os materiais</a>
+          <a class="link-claro" href="#sobre">Conhecer a professora</a>
+        </div>
+      </div>
+      <svg class="hero-mao" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-4 2 108 116"><g fill="none" stroke="#FF8FA6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path pathLength="1" d="M38 112 C36 100 30 94 22 86 L7 68 C2 61 11 53 18 59 L34 75 L34 18 C34 7 50 7 50 18 L50 58 C50 49 64 49 64 58 L64 63 C65 54 79 55 79 64 L79 68 L79 34 C79 24 94 24 94 34 L94 80 C94 98 84 106 82 112"/>
+<path pathLength="1" d="M50 58 L50 66 M64 61 L64 69 M34 75 C44 77 56 80 58 90"/></g></svg>
+    </div>
+  </div>
+
+  <div class="faixa">
+    <p>Materiais para professores de surdos, para famílias e para estudantes.</p>
+  </div>
+
+  <article class="materia largura">
+    <h2>A Libras é uma língua completa</h2>
+    <div class="materia-texto">
+      <p class="abre">A Língua Brasileira de Sinais se faz com as mãos, o rosto e o corpo, e se entende com os olhos. Ela tem gramática própria: não é o português soletrado nem um conjunto de gestos soltos.</p>
+      <dl class="fatos">
+        <div><dt>É reconhecida por lei</dt><dd>A Lei nº 10.436, de 2002, reconhece a Libras como meio legal de comunicação e expressão no Brasil.</dd></div>
+        <div><dt>O rosto também fala</dt><dd>Expressões faciais fazem parte da gramática. Elas podem transformar uma afirmação em pergunta.</dd></div>
+        <div><dt>O português continua importante</dt><dd>Na educação bilíngue de surdos, a Libras é a primeira língua e o português escrito é a segunda.</dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <div class="quem largura">
+    <h2>Por onde você quer começar?</h2>
+    <ul>
+      <li><a href="#materiais" data-publico="professores"><span>Sou professor(a)</span><em>Atividades para levar para a sala, com apoio visual.</em></a></li>
+      <li><a href="#materiais" data-publico="familias"><span>Sou da família</span><em>Ideias para aprender e brincar em casa.</em></a></li>
+      <li><a href="#materiais" data-publico="estudantes"><span>Sou estudante</span><em>Para praticar no seu ritmo.</em></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="pagina" id="p-materiais" data-titulo="Materiais" hidden>
+  <div class="largura">
+    <header class="cab">
+      <h1>Materiais</h1>
+      <p>Tudo em formato digital. Há materiais gratuitos e pagos.</p>
+    </header>
+    <div class="ferramentas">
+      <div class="filtros" role="group" aria-label="Filtrar materiais">
+        <button data-filtro="todos" aria-pressed="true">Todos</button>
+        <button data-filtro="professores" aria-pressed="false">Professores</button>
+        <button data-filtro="familias" aria-pressed="false">Famílias</button>
+        <button data-filtro="estudantes" aria-pressed="false">Estudantes</button>
+        <button data-filtro="salvos" aria-pressed="false">Salvos <span id="qtd">0</span></button>
+      </div>
+      <div class="busca">
+        <input id="busca" type="search" placeholder="Buscar material" aria-label="Buscar material" tabindex="-1">
+        <button class="lupa" aria-label="Abrir busca" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+      </div>
+    </div>
+    <ul class="lista" id="lista" aria-live="polite"></ul>
+    <p class="vazio" id="vazio" hidden></p>
+  </div>
+</section>
+
+<section class="pagina" id="p-jogos" data-titulo="Jogos" hidden>
+  <div class="largura">
+    <header class="cab">
+      <h1>Jogos em Libras</h1>
+      <p>Gratuitos, sem som e sem cronômetro.</p>
+      <button id="letras" aria-pressed="false">Letras maiores</button>
+    </header>
+    <div id="jogos-lista"></div>
+  </div>
+</section>
+
+<section class="pagina" id="p-sobre" data-titulo="Sobre" hidden>
+  <div class="perfil largura">
+    <figure><img src="img/ana-claudia.jpg" alt="Retrato da professora Ana Cláudia, de óculos e blazer preto, sorrindo" width="900" height="1125"></figure>
+    <div>
+      <h1>Um pouco sobre mim</h1>
+      <p class="abre">Sou pedagoga, licenciada em Letras-Libras e Matemática, mestre em Educação Inclusiva e apaixonada pelo universo da educação.</p>
+      <p>Ao longo da minha trajetória, venho construindo experiências no ensino, na educação de surdos e na inclusão. Acredito que ensinar é transformar vidas e que cada atividade pode abrir novos caminhos para a aprendizagem.</p>
+      <p>Neste espaço, compartilho um pouco da minha história, dos meus conhecimentos e dos materiais que desenvolvo com dedicação e amor pela educação.</p>
+      <div class="acoes">
+        <button class="btn btn-cheio" data-contato>Falar comigo</button>
+        <a class="link" href="https://www.instagram.com/matematica_movimento/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="largura">
+    <img src="img/logo-horizontal-clara.svg" alt="Matemática em Movimento, Professora Ana Cláudia" class="rodape-logo">
+    <p><a href="https://www.instagram.com/matematica_movimento/" target="_blank" rel="noopener">Instagram</a><a href="#materiais">Materiais</a><a href="#jogos">Jogos</a><a href="#sobre">Sobre</a></p>
+    <small>© <span id="ano">2026</span> Professora Ana Cláudia</small>
+  </div>
+</footer>
+
+<dialog id="contato" aria-labelledby="contato-t">
+  <h2 id="contato-t">Falar com a professora</h2>
+  <p>Escreva sua mensagem. Ela será copiada para você colar na conversa.</p>
+  <textarea id="msg" rows="4" aria-label="Sua mensagem"></textarea>
+  <p class="aviso" role="status"></p>
+  <div class="acoes"><button class="btn btn-cheio" id="enviar">Copiar e abrir o Instagram</button><button class="link" id="fechar">Fechar</button></div>
+</dialog>
+
+<div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div>
+<script src="js/materiais.js"></script>
+<script src="js/jogos.js"></script>
+<script src="js/main.js"></script>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer onload="new window.VLibras.Widget('https://vlibras.gov.br/app')"></script>
+</body>
+</html>

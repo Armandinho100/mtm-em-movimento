@@ -1,0 +1,25 @@
+MATEMÁTICA EM MOVIMENTO - site da Professora Ana Cláudia
+
+Abrir: extraia o zip inteiro e abra o index.html.
+Publicar: envie a pasta para a Vercel, Netlify ou outra hospedagem.
+
+Editar materiais e contato: js/materiais.js
+  - whatsapp: preencha para o contato ir pelo WhatsApp
+  - MATERIAIS: título, texto, preço, público e amostra
+Editar textos das abas: index.html
+Logos (SVG): pasta img/
+  logo-redonda.svg            foto de perfil
+  logo-redonda-educacao.svg   versão "Educação em Movimento"
+  logo-horizontal.svg         fundo claro
+  logo-horizontal-clara.svg   fundo escuro
+  simbolo.svg                 ícone
+
+Antes de publicar:
+  [ ] Ana aprovar o texto "Sobre" (e o português das atividades)
+  [ ] Conferir os 2 materiais e a folha de exemplo (são provisórios)
+  [ ] Definir preços e forma de pagamento (o site ainda não cobra)
+  [ ] Testar o VLibras com o site no ar (precisa de internet)
+
+JOGOS: edite js/jogos.js (as instruções estão no topo do arquivo).
+  Fotos dos sinais: jogos/sinais/ (1.jpg, 2.jpg, 3.jpg, 4.jpg)
+  Jogos próprios em HTML: coloque na pasta jogos/ e publique o site de novo.
