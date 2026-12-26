@@ -181,3 +181,14 @@ dialog textarea{width:100%;margin-top:16px;padding:14px;border:1px solid var(--t
 .insta:hover{background:var(--vermelho);color:var(--creme)}
 /* telas estreitas: o nome no topo não cresce com "A+" */
 @media (max-width:480px){.marca{gap:8px}.marca strong{font-size:min(4.2vw,17px)!important}.marca small{font-size:12px}}
+
+/* materiais para impressão */
+.impressos{padding:40px 0 24px}
+.impressos h2,.mais{font-size:clamp(1.8rem,3.5vw,2.5rem)}
+.impressos .filtros{margin-top:20px}
+.impressos ul{list-style:none;margin-top:16px}
+.impressos li{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid var(--linha)}
+.impressos li b{width:56px;height:68px;display:grid;place-items:center;background:var(--rosa);border-radius:6px;font-size:.8rem}
+.impressos li span{flex:1;min-width:140px;overflow-wrap:anywhere}
+.impressos li strong,.impressos li small{display:block}
+.mais{padding:40px 0 0;border-top:2px solid var(--tinta)}

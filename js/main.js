@@ -124,6 +124,27 @@ lista.addEventListener("click", e => {
   }
 });
 
+/* ---------- materiais para impressão ---------- */
+function mostrarArea(area) {
+  $$("[data-area]").forEach(b => b.setAttribute("aria-pressed", b.dataset.area === area));
+  const itens = IMPRESSOS.filter(a => a.area === area);
+  const ul = $("#impressos-lista");
+  ul.replaceChildren(...itens.map(a => {
+    const li = document.createElement("li");
+    li.innerHTML = `<b aria-hidden="true"></b><span><strong></strong><small></small></span><a class="btn btn-cheio" download>Baixar</a>`;
+    $("b", li).textContent = a.tipo.slice(0, 4);
+    $("strong", li).textContent = a.titulo;
+    $("small", li).textContent = `${a.tipo} · ${a.mb ? String(a.mb).replace(".", ",") + " MB" : "menos de 0,1 MB"}`;
+    const link = $("a", li);
+    link.href = `materiais/${a.area}/${encodeURIComponent(a.arquivo)}`;
+    link.setAttribute("aria-label", "Baixar " + a.titulo);
+    return li;
+  }));
+  if (!itens.length) ul.innerHTML = `<li>Em breve: novos materiais nesta área.</li>`;
+}
+$$("[data-area]").forEach(b => b.onclick = () => mostrarArea(b.dataset.area));
+mostrarArea("portugues");
+
 /* ---------- contato ---------- */
 const janela = $("#contato"), msg = $("#msg"), aviso = $(".aviso");
 if (CONFIG.whatsapp) {

@@ -53,6 +53,7 @@ fonts/
   LICENSE-gloock.txt
 img/
   ana-claudia.jpg
+  compartilhar.png
   logo-horizontal-clara.svg
   logo-horizontal.svg
   logo-redonda-educacao.svg
@@ -63,15 +64,62 @@ jogos/
   sinais/
     LEIA.txt
 js/
+  impressos.js
   jogos.js
   main.js
   materiais.js
+materiais/
+  datas-comemorativas/
+    LEIA.txt
+  matematica/
+    LEIA.txt
+  portugues/
+    LEIA.txt
+atualizar-materiais.js
 index.html
 LEIA-ME.txt
 </directory_structure>
 
 <files>
 This section contains the contents of the repository's files.
+
+<file path="js/impressos.js">
+// Gerado por atualizar-materiais.js. Não edite à mão.
+const IMPRESSOS = [];
+</file>
+
+<file path="materiais/datas-comemorativas/LEIA.txt">
+Coloque aqui os arquivos desta área e rode: node atualizar-materiais.js
+</file>
+
+<file path="materiais/matematica/LEIA.txt">
+Coloque aqui os arquivos desta área e rode: node atualizar-materiais.js
+</file>
+
+<file path="materiais/portugues/LEIA.txt">
+Coloque aqui os arquivos desta área e rode: node atualizar-materiais.js
+</file>
+
+<file path="atualizar-materiais.js">
+// Rode com:  node atualizar-materiais.js
+// Lê as pastas em materiais/ e recria a lista que aparece no site.
+const fs = require("fs"), path = require("path");
+const lista = [];
+for (const area of ["portugues", "matematica", "datas-comemorativas"]) {
+  const pasta = path.join(__dirname, "materiais", area);
+  fs.mkdirSync(pasta, { recursive: true });
+  for (const nome of fs.readdirSync(pasta).sort((a, b) => a.localeCompare(b, "pt-BR", { numeric: true }))) {
+    const info = fs.statSync(path.join(pasta, nome));
+    if (!info.isFile() || nome === "LEIA.txt" || /^(\.|~\$)|^(desktop\.ini|thumbs\.db)$/i.test(nome)) continue;
+    const ext = path.extname(nome);
+    lista.push({ area, arquivo: nome, titulo: path.basename(nome, ext).replace(/[-_]+/g, " "),
+      tipo: ext.slice(1).toUpperCase() || "ARQUIVO", mb: +(info.size / 1048576).toFixed(1) });
+  }
+}
+fs.writeFileSync(path.join(__dirname, "js", "impressos.js"),
+  "// Gerado por atualizar-materiais.js. Não edite à mão.\nconst IMPRESSOS = " + JSON.stringify(lista, null, 2) + ";\n");
+console.log(lista.length + " arquivo(s) na lista.");
+</file>
 
 <file path="fonts/LICENSE-atkinson.txt">
 Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors (https://github.com/googlefonts/atkinson-hyperlegible-next) AtkinsonHyperlegibleNext-Italic[wght].ttf: Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors (https://github.com/googlefonts/atkinson-hyperlegible-next)
@@ -328,205 +376,6 @@ const MATERIAIS = [
 <p><small>Folha de exemplo. Matemática em Movimento, Professora Ana Claudia.</small></p><button onclick="print()">Imprimir ou salvar em PDF</button></html>
 </file>
 
-<file path="css/style.css">
-@font-face{font-family:Gloock;src:url(../fonts/gloock-latin-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Atkinson;src:url(../fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Atkinson;src:url(../fonts/atkinson-hyperlegible-next-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:Atkinson;src:url(../fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{--vermelho:#CB0023;--rosa:#FF8FA6;--creme:#FDF6EC;--tinta:#3A0A12;--linha:rgba(58,10,18,.2);
---titulo:Gloock,Georgia,serif;--texto:Atkinson,system-ui,sans-serif;--margem:clamp(20px,5vw,64px);--suave:cubic-bezier(.2,.8,.2,1)}
-*{box-sizing:border-box;margin:0;padding:0}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{background:var(--creme);color:var(--tinta);font:400 1.0625rem/1.65 var(--texto);overflow-x:hidden}
-img{max-width:100%;display:block}
-a{color:inherit}
-button,input,textarea{font:inherit;color:inherit}
-button{background:none;border:0;cursor:pointer}
-h1,h2,h3{font-family:var(--titulo);font-weight:400;line-height:1.05;text-wrap:balance}
-p{text-wrap:pretty}
-::selection{background:var(--rosa);color:var(--tinta)}
-:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
-.capa :focus-visible,.menu :focus-visible,.rodape :focus-visible{outline-color:var(--creme)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.pular{position:absolute;left:-999px;z-index:100;background:var(--creme);padding:12px}
-.pular:focus{left:8px;top:8px}
-.largura{max-width:1200px;margin:0 auto;padding-inline:var(--margem)}
-main:focus{outline:0}
-
-/* progresso de leitura */
-.leitura{position:fixed;inset:0 0 auto;height:4px;z-index:60}
-.leitura i{display:block;height:100%;background:var(--rosa);transform-origin:left;transform:scaleX(0)}
-
-/* topo */
-.topo{position:sticky;top:0;z-index:40;background:var(--creme);border-bottom:1px solid var(--linha);transition:transform .4s var(--suave)}
-.topo.some{transform:translateY(-100%)}
-.topo-in{max-width:1200px;margin:0 auto;padding:0 var(--margem);height:88px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
-.marca{display:flex;align-items:center;gap:12px;text-decoration:none;white-space:nowrap}
-.marca strong{display:block;font:400 1.25rem/1.15 var(--titulo);color:var(--vermelho)}
-.marca small{display:block;font-size:.8125rem;line-height:1.3}
-.abas{position:relative;display:flex;align-self:stretch}
-.abas a{display:flex;align-items:center;padding:0 20px;text-decoration:none;font-weight:600;transition:color .2s}
-.abas a:hover,.abas a[aria-current]{color:var(--vermelho)}
-.deslizante{position:absolute;bottom:-1px;left:0;height:4px;width:0;background:var(--vermelho);border-radius:4px 4px 0 0;transition:transform .45s var(--suave),width .45s var(--suave)}
-.topo-contato{justify-self:end}
-.menu-btn,.menu{display:none}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:2px solid var(--vermelho);font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
-.btn-cheio{background:var(--vermelho);color:var(--creme)}
-.btn-cheio:hover{background:var(--tinta);border-color:var(--tinta)}
-.btn-claro{background:var(--creme);border-color:var(--creme);color:var(--vermelho)}
-.btn-claro:hover{background:var(--rosa);border-color:var(--rosa);color:var(--tinta)}
-.link,.link-claro{font-weight:700;text-underline-offset:6px;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--rosa)}
-.link:hover,.link-claro:hover{text-decoration-color:currentColor}
-.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:32px}
-
-/* capa */
-.capa{background:var(--vermelho);color:var(--creme);overflow:hidden}
-.capa-in{max-width:1200px;margin:0 auto;padding:clamp(48px,7vw,96px) var(--margem);display:grid;grid-template-columns:7fr 5fr;gap:32px;align-items:center}
-.capa h1{font-size:clamp(3.25rem,8.6vw,7.5rem);line-height:.98;letter-spacing:-.015em;max-width:7.5em}
-.capa p{font-size:1.25rem;line-height:1.55;max-width:32em;margin-top:28px}
-.hero-mao{width:100%;max-height:520px}
-.hero-mao path{stroke-dasharray:1;stroke-dashoffset:0;animation:desenhar 1.8s var(--suave) both}
-@keyframes desenhar{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.faixa{background:var(--rosa);text-align:center;padding:16px var(--margem);font:400 1.3rem/1.35 var(--titulo)}
-
-.materia{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,6vw,88px);padding-block:clamp(64px,9vw,120px)}
-.materia h2,.quem h2{font-size:clamp(2.25rem,4.4vw,3.5rem)}
-.materia h2{align-self:start;position:sticky;top:120px}
-.abre{font-size:1.375rem;line-height:1.55}
-.materia .abre::first-letter{float:left;font:400 4.6em/.82 var(--titulo);color:var(--vermelho);padding:.06em .12em 0 0}
-.fatos{margin-top:40px}
-.fatos>div{border-top:1px solid var(--linha);padding:24px 0}
-.fatos dt{font:400 1.5rem/1.2 var(--titulo);color:var(--vermelho);margin-bottom:6px}
-.fatos dd{max-width:34em}
-
-.quem{padding-bottom:clamp(64px,9vw,120px)}
-.quem ul{list-style:none;margin-top:32px;border-top:2px solid var(--tinta)}
-.quem a{display:grid;grid-template-columns:5fr 7fr;gap:8px clamp(24px,6vw,88px);align-items:center;padding:28px 12px;border-bottom:1px solid var(--linha);text-decoration:none;transition:background .25s,color .25s}
-.quem a:hover,.quem a:focus-visible{background:var(--vermelho);color:var(--creme)}
-.quem span{font:400 clamp(1.6rem,3vw,2.25rem)/1.1 var(--titulo)}
-.quem em{font-style:normal}
-
-/* materiais */
-.cab{padding:clamp(48px,7vw,88px) 0 32px;border-bottom:2px solid var(--tinta)}
-.cab h1{font-size:clamp(3rem,8vw,6rem);color:var(--vermelho)}
-.cab p{margin-top:12px;font-size:1.2rem}
-.ferramentas{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:20px 0}
-.filtros{display:flex;flex-wrap:wrap;gap:8px}
-.filtros button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--linha);font-weight:600}
-.filtros button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:var(--creme)}
-.busca{display:flex;margin-left:auto;border:2px solid transparent;border-radius:999px;transition:border-color .3s}
-.busca input{width:0;opacity:0;border:0;background:none;outline:0;transition:width .45s var(--suave),opacity .3s,padding .45s var(--suave)}
-.busca.aberta{border-color:var(--vermelho)}
-.busca.aberta input{width:min(260px,60vw);opacity:1;padding-left:18px}
-.lupa{width:44px;height:44px;display:grid;place-items:center;flex:none}
-.lupa svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-.lista{list-style:none;padding-bottom:96px}
-.item{display:grid;grid-template-columns:120px 1fr auto;gap:12px 32px;align-items:center;padding:32px 0;border-top:1px solid var(--linha)}
-.item:first-child{border-top:0}
-.folha{aspect-ratio:3/4;background:var(--rosa);border-radius:4px;display:grid;place-items:center;font:400 2.5rem var(--titulo);color:var(--tinta)}
-.item:nth-child(3n+2) .folha{background:var(--vermelho);color:var(--creme)}
-.item:nth-child(3n) .folha{background:var(--creme);border:2px solid var(--vermelho);color:var(--vermelho)}
-.item h2{font-size:clamp(1.5rem,2.6vw,2rem)}
-.item p{max-width:36em;margin-top:6px}
-.item .preco{font-weight:700;color:var(--vermelho)}
-.item-acoes{display:flex;align-items:center;gap:12px}
-.progresso{position:relative;overflow:hidden;min-width:210px;isolation:isolate}
-.progresso::before{content:"";position:absolute;inset:0;background:var(--rosa);transform-origin:left;transform:scaleX(0);z-index:-1}
-.progresso.indo{background:var(--creme);color:var(--tinta);pointer-events:none}
-.progresso.indo::before{transform:scaleX(1);transition:transform 1.4s cubic-bezier(.4,0,.2,1)}
-
-/* coração líquido */
-.coracao{width:48px;height:48px;display:grid;place-items:center;flex:none}
-.coracao svg{width:36px;overflow:visible}
-.coracao .liq{transform:translateY(26px);transition:transform .9s var(--suave)}
-.coracao[aria-pressed=true] .liq{transform:translateY(0)}
-.coracao .onda{animation:onda 1.6s linear infinite}
-@keyframes onda{to{transform:translateX(-12px)}}
-.vazio{padding:48px 0 120px;font:400 1.5rem/1.4 var(--titulo)}
-
-/* sobre */
-.perfil{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,7vw,104px);align-items:center;padding-block:clamp(48px,7vw,96px)}
-.perfil figure{background:var(--vermelho);padding:0 0 18px 18px}
-.perfil img{width:100%;height:auto;filter:grayscale(1) contrast(1.04);transform:translate(0,0)}
-.perfil h1{font-size:clamp(3.25rem,7.5vw,6rem);color:var(--vermelho);margin-bottom:24px}
-.perfil p{max-width:32em}
-.perfil p+p{margin-top:20px}
-
-.rodape{background:var(--tinta);color:var(--creme);padding:56px 0 110px}
-.rodape .largura{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px}
-.rodape-logo{height:64px;width:auto}
-.rodape p{display:flex;gap:24px}
-.rodape small{width:100%;border-top:1px solid rgba(253,246,236,.25);padding-top:20px}
-
-dialog{margin:auto;width:min(520px,calc(100% - 32px));border:0;border-top:10px solid var(--vermelho);background:var(--creme);color:var(--tinta);padding:32px}
-dialog::backdrop{background:rgba(58,10,18,.6)}
-dialog h2{font-size:2rem;margin-bottom:8px}
-dialog textarea{width:100%;margin-top:16px;padding:14px;border:1px solid var(--tinta);background:#fff;resize:vertical}
-.aviso{font-weight:700;color:var(--vermelho)}
-
-.pagina{animation:entra .45s var(--suave)}
-@keyframes entra{from{opacity:0}}
-
-@media (max-width:1000px){
-  .topo-in{display:flex;justify-content:space-between;height:76px;gap:12px}
-  .abas,.topo-contato{display:none}
-  .marca strong{font-size:clamp(.95rem,4.4vw,1.25rem)}
-  .menu-btn{display:grid;place-content:center;gap:6px;width:48px;height:48px;border-radius:50%;background:var(--vermelho);position:relative;z-index:2;flex:none}
-  .menu-btn span{display:block;width:20px;height:2px;background:var(--creme);transition:transform .35s var(--suave)}
-  .menu-btn[aria-expanded=true]{background:var(--tinta)}
-  .menu-btn[aria-expanded=true] span:first-child{transform:translateY(4px) rotate(45deg)}
-  .menu-btn[aria-expanded=true] span:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
-  /* o menu nasce de dentro do botão */
-  .menu{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;position:fixed;inset:0;z-index:35;padding:96px var(--margem) 48px;background:var(--vermelho);color:var(--creme);overflow:auto;
-    clip-path:circle(0 at calc(100% - var(--margem) - 24px) 38px);visibility:hidden;transition:clip-path .6s var(--suave),visibility 0s .6s}
-  .menu.aberto{clip-path:circle(150% at calc(100% - var(--margem) - 24px) 38px);visibility:visible;transition:clip-path .6s var(--suave)}
-  .menu a:not(.btn){font:400 3rem/1.3 var(--titulo);text-decoration:none}
-  .menu a[aria-current]{color:var(--rosa)}
-  .menu .btn{margin-top:24px}
-}
-@media (max-width:760px){
-  .capa-in,.materia,.perfil,.quem a{grid-template-columns:1fr}
-  .hero-mao{max-height:260px;margin-top:8px}
-  .materia h2{position:static}
-  .item{grid-template-columns:72px 1fr;gap:16px;align-items:start}
-  .folha{font-size:1.5rem}
-  .item-acoes{grid-column:1/-1}
-  .progresso{flex:1;min-width:0}
-}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-
-/* jogos */
-.letras-grandes{font-size:125%}
-#letras{margin-top:24px;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--tinta);font-weight:700}
-#letras[aria-pressed=true]{background:var(--tinta);color:var(--creme)}
-.jogo{padding:32px 0;border-bottom:1px solid var(--linha)}
-.jogo h2{color:var(--vermelho);font-size:2rem;margin-bottom:8px}
-.jogo>div{margin-top:20px}
-.aviso-jogo{font-size:1.25rem;font-weight:700;min-height:2.5em}
-.cartas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:640px;margin-bottom:20px}
-.carta{aspect-ratio:3/4;min-width:0;padding:6px;border-radius:12px;border:3px solid var(--vermelho);background:var(--vermelho);color:var(--creme);font:400 2.5rem var(--titulo);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
-.carta.virada{background:#fff;color:var(--tinta)}
-.carta.certa{border:6px double var(--tinta)}
-.carta img{width:100%;height:100%;object-fit:contain}
-.carta span{font-size:.9rem}
-.carta small{font:700 .9rem/1.3 var(--texto)}
-
-/* botão do Instagram: borda que gira, brilho que passa e ícone que balança */
-@property --giro{syntax:"<angle>";inherits:false;initial-value:0deg}
-.insta{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;color:#fff;font-weight:700;text-decoration:none;border:3px solid transparent;background:linear-gradient(100deg,#6228d7,#c81d6e,#c4361a) padding-box,conic-gradient(from var(--giro),#ffd776,#ff5aa5,#8a5cff,#ffd776) border-box;animation:girar 4s linear infinite;transition:transform .25s var(--suave),box-shadow .25s}
-.insta::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%) no-repeat;background-size:250% 100%;background-position:150% 0;transition:background-position .7s}
-.insta svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2}
-.insta:hover,.insta:focus-visible{transform:translateY(-4px) scale(1.03);box-shadow:0 14px 30px rgba(200,29,110,.45)}
-.insta:hover::after,.insta:focus-visible::after{background-position:-60% 0}
-.insta:hover svg,.insta:focus-visible svg{animation:balancar .6s}
-.insta:active{transform:scale(.96)}
-@keyframes girar{to{--giro:360deg}}
-@keyframes balancar{25%{transform:rotate(-15deg) scale(1.2)}60%{transform:rotate(12deg) scale(1.15)}}
-@media (prefers-reduced-motion:reduce){.insta,.insta svg{animation:none!important;transition:none}}
-</file>
-
 <file path="img/logo-horizontal-clara.svg">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 652 120" role="img" aria-label="Matemática em Movimento, Professora Ana Claudia"><circle cx="60" cy="60" r="60" fill="#FDF6EC"/><g transform="translate(24.5 20) scale(.68)"><g fill="none" stroke="#CB0023" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
 <path d="M38 112 C36 100 30 94 22 86 L7 68 C2 61 11 53 18 59 L34 75 L34 18 C34 7 50 7 50 18 L50 58 C50 49 64 49 64 58 L64 63 C65 54 79 55 79 64 L79 68 L79 34 C79 24 94 24 94 34 L94 80 C94 98 84 106 82 112"/>
@@ -567,10 +416,234 @@ dialog textarea{width:100%;margin-top:16px;padding:14px;border:1px solid var(--t
 <g stroke="#FF8FA6" stroke-width="7" stroke-linecap="round" fill="#FF8FA6"><path d="M278 520h44"/><circle cx="300" cy="503" r="3"/><circle cx="300" cy="537" r="3"/></g></svg>
 </file>
 
+<file path="LEIA-ME.txt">
+MATEMÁTICA EM MOVIMENTO - site da Professora Ana Claudia
+
+Abrir: extraia o zip inteiro e abra o index.html.
+Publicar: envie a pasta para a Vercel, Netlify ou outra hospedagem.
+
+Editar materiais e contato: js/materiais.js
+  - whatsapp: preencha para o contato ir pelo WhatsApp
+  - MATERIAIS: título, texto, preço, público e amostra
+Editar textos das abas: index.html
+Logos (SVG): pasta img/
+  logo-redonda.svg            foto de perfil
+  logo-redonda-educacao.svg   versão "Educação em Movimento"
+  logo-horizontal.svg         fundo claro
+  logo-horizontal-clara.svg   fundo escuro
+  simbolo.svg                 ícone
+
+Antes de publicar:
+  [ ] Ana aprovar o texto "Sobre" (e o português das atividades)
+  [ ] Conferir os 2 materiais e a folha de exemplo (são provisórios)
+  [ ] Definir preços e forma de pagamento (o site ainda não cobra)
+  [ ] Testar o VLibras com o site no ar (precisa de internet)
+
+JOGOS: edite js/jogos.js (as instruções estão no topo do arquivo).
+  Fotos dos sinais: jogos/sinais/ (1.jpg, 2.jpg, 3.jpg, 4.jpg)
+  Jogos próprios em HTML: coloque na pasta jogos/ e publique o site de novo.
+</file>
+
+<file path="css/style.css">
+@font-face{font-family:Gloock;src:url(../fonts/gloock-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Atkinson;src:url(../fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Atkinson;src:url(../fonts/atkinson-hyperlegible-next-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Atkinson;src:url(../fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--vermelho:#CB0023;--rosa:#FF8FA6;--creme:#FDF6EC;--tinta:#3A0A12;--linha:rgba(58,10,18,.2);
+--titulo:Gloock,Georgia,serif;--texto:Atkinson,system-ui,sans-serif;--margem:clamp(20px,5vw,64px);--suave:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--creme);color:var(--tinta);font:400 1.0625rem/1.65 var(--texto);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+h1,h2,h3{font-family:var(--titulo);font-weight:400;line-height:1.05;text-wrap:balance}
+p{text-wrap:pretty}
+::selection{background:var(--rosa);color:var(--tinta)}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.capa :focus-visible,.menu :focus-visible,.rodape :focus-visible{outline-color:var(--creme)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pular{position:absolute;left:-999px;z-index:100;background:var(--creme);padding:12px}
+.pular:focus{left:8px;top:8px}
+.largura{max-width:1200px;margin:0 auto;padding-inline:var(--margem)}
+main:focus{outline:0}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:40;background:var(--creme);border-bottom:1px solid var(--linha);transition:transform .4s var(--suave)}
+.topo.some{transform:translateY(-100%)}
+.topo-in{max-width:1200px;margin:0 auto;padding:0 var(--margem);height:88px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;white-space:nowrap}
+.marca strong{display:block;font:400 1.25rem/1.15 var(--titulo);color:var(--vermelho)}
+.marca small{display:block;font-size:.8125rem;line-height:1.3}
+.abas{position:relative;display:flex;align-self:stretch}
+.abas a{display:flex;align-items:center;padding:0 20px;text-decoration:none;font-weight:600;transition:color .2s}
+.abas a:hover,.abas a[aria-current]{color:var(--vermelho)}
+.deslizante{position:absolute;bottom:-1px;left:0;height:4px;width:0;background:var(--vermelho);border-radius:4px 4px 0 0;transition:transform .45s var(--suave),width .45s var(--suave)}
+.menu-btn,.menu{display:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:2px solid var(--vermelho);font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.btn-cheio{background:var(--vermelho);color:var(--creme)}
+.btn-cheio:hover{background:var(--tinta);border-color:var(--tinta)}
+.btn-claro{background:var(--creme);border-color:var(--creme);color:var(--vermelho)}
+.btn-claro:hover{background:var(--rosa);border-color:var(--rosa);color:var(--tinta)}
+.link,.link-claro{font-weight:700;text-underline-offset:6px;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--rosa)}
+.link:hover,.link-claro:hover{text-decoration-color:currentColor}
+.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:32px}
+
+/* capa */
+.capa{background:var(--vermelho);color:var(--creme);overflow:hidden}
+.capa-in{max-width:1200px;margin:0 auto;padding:clamp(48px,7vw,96px) var(--margem);display:grid;grid-template-columns:7fr 5fr;gap:32px;align-items:center}
+.capa h1{font-size:clamp(3.25rem,7.4vw,6.4rem);line-height:.98;letter-spacing:-.015em;max-width:8em}
+.capa p{font-size:1.25rem;line-height:1.55;max-width:32em;margin-top:28px}
+.hero-mao{width:100%;max-height:520px}
+.hero-mao path{stroke-dasharray:1;stroke-dashoffset:0;animation:desenhar 1.8s var(--suave) both}
+@keyframes desenhar{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+.materia{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,6vw,88px);padding-block:clamp(64px,9vw,120px)}
+.materia h2,.quem h2{font-size:clamp(2.25rem,4.4vw,3.5rem)}
+.materia h2{align-self:start;position:sticky;top:120px}
+.abre{font-size:1.375rem;line-height:1.55}
+.fatos{margin-top:40px}
+.fatos>div{border-top:1px solid var(--linha);padding:24px 0}
+.fatos dt{font:400 1.5rem/1.2 var(--titulo);color:var(--vermelho);margin-bottom:6px}
+.fatos dd{max-width:34em}
+
+.quem{padding-bottom:clamp(64px,9vw,120px)}
+.quem ul{list-style:none;margin-top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.quem li{display:flex}
+.quem a{display:flex;flex-direction:column;gap:12px;width:100%;padding:32px 28px;background:#fff;border:1px solid var(--linha);border-radius:24px;text-decoration:none;transition:background .25s,color .25s,transform .25s var(--suave)}
+.quem a:hover,.quem a:focus-visible{background:var(--vermelho);color:var(--creme);transform:translateY(-4px)}
+.quem i{display:flex;gap:6px;margin-bottom:12px}
+.quem i b{width:18px;height:18px;border-radius:50%;background:var(--rosa)}
+.quem span{font:400 clamp(1.6rem,2.6vw,2rem)/1.1 var(--titulo)}
+.quem em{font-style:normal}
+
+/* materiais */
+.cab{padding:clamp(48px,7vw,88px) 0 32px;border-bottom:2px solid var(--tinta)}
+.cab h1{font-size:clamp(3rem,8vw,6rem);color:var(--vermelho)}
+.cab p{margin-top:12px;font-size:1.2rem}
+.ferramentas{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:20px 0}
+.filtros{display:flex;flex-wrap:wrap;gap:8px}
+.filtros button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--linha);font-weight:600}
+.filtros button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:var(--creme)}
+.busca{display:flex;margin-left:auto;border:2px solid transparent;border-radius:999px;transition:border-color .3s}
+.busca input{width:0;opacity:0;border:0;background:none;outline:0;transition:width .45s var(--suave),opacity .3s,padding .45s var(--suave)}
+.busca.aberta{border-color:var(--vermelho)}
+.busca.aberta input{width:min(260px,60vw);opacity:1;padding-left:18px}
+.lupa{width:44px;height:44px;display:grid;place-items:center;flex:none}
+.lupa svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.lista{list-style:none;padding-bottom:96px}
+.item{display:grid;grid-template-columns:120px 1fr auto;gap:12px 32px;align-items:center;padding:32px 0;border-top:1px solid var(--linha)}
+.item:first-child{border-top:0}
+.folha{aspect-ratio:3/4;background:var(--rosa);border-radius:4px;display:grid;place-items:center;font:400 2.5rem var(--titulo);color:var(--tinta)}
+.item:nth-child(3n+2) .folha{background:var(--vermelho);color:var(--creme)}
+.item:nth-child(3n) .folha{background:var(--creme);border:2px solid var(--vermelho);color:var(--vermelho)}
+.item h2{font-size:clamp(1.5rem,2.6vw,2rem)}
+.item p{max-width:36em;margin-top:6px}
+.item .preco{font-weight:700;color:var(--vermelho)}
+.item-acoes{display:flex;align-items:center;gap:12px}
+/* coração líquido */
+.coracao{width:48px;height:48px;display:grid;place-items:center;flex:none}
+.coracao svg{width:36px;overflow:visible}
+.coracao .liq{transform:translateY(26px);transition:transform .9s var(--suave)}
+.coracao[aria-pressed=true] .liq{transform:translateY(0)}
+.coracao .onda{animation:onda 1.6s linear infinite}
+@keyframes onda{to{transform:translateX(-12px)}}
+.vazio{padding:48px 0 120px;font:400 1.5rem/1.4 var(--titulo)}
+
+/* sobre */
+.perfil{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,7vw,104px);align-items:center;padding-block:clamp(48px,7vw,96px)}
+.perfil figure{background:var(--vermelho);padding:0 0 18px 18px}
+.perfil img{width:100%;height:auto;filter:grayscale(1) contrast(1.04);transform:translate(0,0)}
+.perfil h1{font-size:clamp(3.25rem,7.5vw,6rem);color:var(--vermelho);margin-bottom:24px}
+.perfil p{max-width:32em}
+.perfil p+p{margin-top:20px}
+
+.rodape{background:var(--tinta);color:var(--creme);padding:56px 0 110px}
+.rodape .largura{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px}
+.rodape-logo{height:64px;width:auto}
+.rodape p{display:flex;flex-wrap:wrap;gap:12px 24px}
+.rodape small{width:100%;border-top:1px solid rgba(253,246,236,.25);padding-top:20px}
+
+dialog{margin:auto;width:min(520px,calc(100% - 32px));border:0;border-top:10px solid var(--vermelho);background:var(--creme);color:var(--tinta);padding:32px}
+dialog::backdrop{background:rgba(58,10,18,.6)}
+dialog h2{font-size:2rem;margin-bottom:8px}
+dialog textarea{width:100%;margin-top:16px;padding:14px;border:1px solid var(--tinta);background:#fff;resize:vertical}
+.aviso{font-weight:700;color:var(--vermelho)}
+
+.pagina{animation:entra .45s var(--suave)}
+@keyframes entra{from{opacity:0}}
+
+@media (max-width:1000px){
+  .topo-in{display:flex;justify-content:space-between;height:76px;gap:12px}
+  .abas,.topo-contato{display:none}
+  .marca{white-space:normal;min-width:0}
+  .marca strong{font-size:clamp(.95rem,4.4vw,1.25rem)}
+  .menu-btn{display:grid;place-content:center;gap:6px;width:48px;height:48px;border-radius:50%;background:var(--vermelho);position:relative;z-index:2;flex:none}
+  .menu-btn span{display:block;width:20px;height:2px;background:var(--creme);transition:transform .35s var(--suave)}
+  .menu-btn[aria-expanded=true]{background:var(--tinta)}
+  .menu-btn[aria-expanded=true] span:first-child{transform:translateY(4px) rotate(45deg)}
+  .menu-btn[aria-expanded=true] span:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
+  /* o menu nasce de dentro do botão */
+  .menu{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;position:fixed;inset:0;z-index:35;padding:96px var(--margem) 48px;background:var(--vermelho);color:var(--creme);overflow:auto;
+    clip-path:circle(0 at calc(100% - var(--margem) - 24px) 38px);visibility:hidden;transition:clip-path .6s var(--suave),visibility 0s .6s}
+  .menu.aberto{clip-path:circle(150% at calc(100% - var(--margem) - 24px) 38px);visibility:visible;transition:clip-path .6s var(--suave)}
+  .menu a:not(.btn){font:400 3rem/1.3 var(--titulo);text-decoration:none}
+  .menu a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:10px}
+  .menu .btn{margin-top:24px}
+}
+@media (max-width:760px){
+  .capa-in,.materia,.perfil,.quem ul{grid-template-columns:1fr}
+  .hero-mao{max-height:260px;margin-top:8px}
+  .materia h2{position:static}
+  .item{grid-template-columns:72px 1fr;gap:16px;align-items:start}
+  .folha{font-size:1.5rem}
+  .item-acoes{grid-column:1/-1}
+  .item-acoes .btn{flex:1;min-width:0;white-space:normal;text-align:center;padding-inline:16px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* jogos */
+.letras-grandes{font-size:125%}
+.topo-acoes{justify-self:end;display:flex;align-items:center;gap:8px}
+#letras{width:48px;height:48px;flex:none;border-radius:50%;border:2px solid var(--linha);font-weight:700}
+#letras[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:var(--creme)}
+.jogo{padding:32px 0;border-bottom:1px solid var(--linha)}
+.jogo h2{color:var(--vermelho);font-size:2rem;margin-bottom:8px}
+.jogo>div{margin-top:20px}
+.aviso-jogo{font-size:1.25rem;font-weight:700;min-height:2.5em}
+.cartas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:640px;margin-bottom:20px}
+.carta{aspect-ratio:3/4;min-width:0;padding:6px;border-radius:12px;border:3px solid var(--vermelho);background:var(--vermelho);color:var(--creme);font:400 2.5rem var(--titulo);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.carta.virada{background:#fff;color:var(--tinta)}
+.carta.certa{border:6px double var(--tinta)}
+.carta img{width:100%;height:100%;object-fit:contain}
+.carta span{font-size:.9rem}
+.carta small{font:700 .9rem/1.3 var(--texto)}
+
+/* botão do Instagram */
+.insta{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--vermelho);color:var(--vermelho);font-weight:700;text-decoration:none;transition:background .2s,color .2s}
+.insta svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+.insta:hover{background:var(--vermelho);color:var(--creme)}
+/* telas estreitas: o nome no topo não cresce com "A+" */
+@media (max-width:480px){.marca{gap:8px}.marca strong{font-size:min(4.2vw,17px)!important}.marca small{font-size:12px}}
+
+/* materiais para impressão */
+.impressos{padding:40px 0 24px}
+.impressos h2,.mais{font-size:clamp(1.8rem,3.5vw,2.5rem)}
+.impressos .filtros{margin-top:20px}
+.impressos ul{list-style:none;margin-top:16px}
+.impressos li{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid var(--linha)}
+.impressos li b{width:56px;height:68px;display:grid;place-items:center;background:var(--rosa);border-radius:6px;font-size:.8rem}
+.impressos li span{flex:1;min-width:140px;overflow-wrap:anywhere}
+.impressos li strong,.impressos li small{display:block}
+.mais{padding:40px 0 0;border-top:2px solid var(--tinta)}
+</file>
+
 <file path="js/main.js">
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const reduzido = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- abas ---------- */
 history.scrollRestoration = "manual";
@@ -612,12 +685,10 @@ botaoMenu.onclick = () => alternarMenu(!menu.classList.contains("aberto"));
 menu.addEventListener("click", e => { if (e.target.closest("a,button")) fecharMenu(); });
 addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("aberto")) { fecharMenu(); botaoMenu.focus(); } });
 
-/* ---------- topo que desliza + progresso de leitura ---------- */
-const topo = $(".topo"), barra = $(".leitura i");
+/* ---------- topo que desliza ---------- */
+const topo = $(".topo");
 let antes = 0;
 function aoRolar() {
-  const max = document.documentElement.scrollHeight - innerHeight;
-  barra.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
   topo.classList.toggle("some", scrollY > antes && scrollY > 200 && !topo.contains(document.activeElement));
   antes = scrollY;
 }
@@ -640,7 +711,9 @@ lista.innerHTML = MATERIAIS.map(m => `<li class="item" data-id="${m.id}">
   <div class="folha" aria-hidden="true">${m.simbolo}</div>
   <div><h2>${m.titulo}</h2><p>${m.texto}</p><p class="preco">${m.preco}</p></div>
   <div class="item-acoes">
-    <button class="btn btn-cheio ${m.amostra ? "progresso" : ""}" data-pegar="${m.id}">${m.amostra ? "Abrir folha de exemplo" : "Quero este material"}</button>
+    ${m.amostra
+      ? `<a class="btn btn-cheio" href="${m.amostra}" target="_blank" rel="noopener">Abrir folha de exemplo</a>`
+      : `<button class="btn btn-cheio" data-pegar="${m.id}">Quero este material</button>`}
     ${coracao(m)}
   </div></li>`).join("");
 
@@ -691,19 +764,30 @@ lista.addEventListener("click", e => {
   }
   if (p) {
     const m = MATERIAIS.find(x => x.id === p.dataset.pegar);
-    if (!m.amostra) return abrirContato(`Olá, professora! Tenho interesse no material "${m.titulo}".`);
-    // botão vira barra de progresso e depois vira link
-    p.classList.add("indo");
-    p.textContent = "Preparando…";
-    setTimeout(() => {
-      const a = document.createElement("a");
-      a.className = "btn btn-claro progresso";
-      a.style.borderColor = "#CB0023";
-      a.href = m.amostra; a.target = "_blank"; a.textContent = "Pronto! Abrir folha";
-      p.replaceWith(a); a.focus();
-    }, reduzido ? 0 : 1500);
+    abrirContato(`Olá, professora! Tenho interesse no material "${m.titulo}".`);
   }
 });
+
+/* ---------- materiais para impressão ---------- */
+function mostrarArea(area) {
+  $$("[data-area]").forEach(b => b.setAttribute("aria-pressed", b.dataset.area === area));
+  const itens = IMPRESSOS.filter(a => a.area === area);
+  const ul = $("#impressos-lista");
+  ul.replaceChildren(...itens.map(a => {
+    const li = document.createElement("li");
+    li.innerHTML = `<b aria-hidden="true"></b><span><strong></strong><small></small></span><a class="btn btn-cheio" download>Baixar</a>`;
+    $("b", li).textContent = a.tipo.slice(0, 4);
+    $("strong", li).textContent = a.titulo;
+    $("small", li).textContent = `${a.tipo} · ${a.mb ? String(a.mb).replace(".", ",") + " MB" : "menos de 0,1 MB"}`;
+    const link = $("a", li);
+    link.href = `materiais/${a.area}/${encodeURIComponent(a.arquivo)}`;
+    link.setAttribute("aria-label", "Baixar " + a.titulo);
+    return li;
+  }));
+  if (!itens.length) ul.innerHTML = `<li>Em breve: novos materiais nesta área.</li>`;
+}
+$$("[data-area]").forEach(b => b.onclick = () => mostrarArea(b.dataset.area));
+mostrarArea("portugues");
 
 /* ---------- contato ---------- */
 const janela = $("#contato"), msg = $("#msg"), aviso = $(".aviso");
@@ -768,15 +852,30 @@ JOGOS.forEach(j => {
   bloco.className = "jogo";
   bloco.innerHTML = `<h2>${j.titulo}</h2><p>${j.texto}</p><div></div>`;
   const caixa = bloco.lastElementChild;
-  if (j.tipo === "memoria") memoria(j, caixa);
+  if (j.tipo === "memoria") {
+    // o jogo só aparece quando todas as fotos dos sinais existem
+    caixa.innerHTML = `<p>Carregando…</p>`;
+    Promise.all(j.pares.map(p => new Promise((ok, falha) => {
+      const img = new Image();
+      img.onload = ok; img.onerror = falha; img.src = p.sinal;
+    }))).then(() => memoria(j, caixa),
+      () => caixa.innerHTML = `<p class="aviso-jogo">Em breve: estamos preparando as fotos dos sinais.</p>`);
+  }
   else caixa.innerHTML = `<a class="btn btn-cheio" href="${j.endereco}" target="_blank" rel="noopener">Jogar</a>`;
   areaJogos.append(bloco);
 });
 const botaoLetras = $("#letras");
-botaoLetras.onclick = () => {
-  const grande = document.documentElement.classList.toggle("letras-grandes");
+function letras(grande) {
+  document.documentElement.classList.toggle("letras-grandes", grande);
   botaoLetras.setAttribute("aria-pressed", grande);
+  moverRisco();
+}
+botaoLetras.onclick = () => {
+  const grande = !document.documentElement.classList.contains("letras-grandes");
+  letras(grande);
+  try { localStorage.setItem("letras", grande ? "1" : ""); } catch {}
 };
+try { if (localStorage.getItem("letras")) letras(true); } catch {}
 </file>
 
 <file path="index.html">
@@ -788,13 +887,19 @@ botaoLetras.onclick = () => {
 <title>Matemática em Movimento | Professora Ana Claudia</title>
 <meta name="description" content="Materiais digitais para professores de surdos, famílias e estudantes, da professora Ana Claudia.">
 <meta name="theme-color" content="#CB0023">
+<!-- Troque SEU-DOMINIO pelo endereço do site publicado -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Matemática em Movimento | Professora Ana Claudia">
+<meta property="og:description" content="Materiais digitais de Matemática e Libras para professores, famílias e estudantes.">
+<meta property="og:url" content="https://SEU-DOMINIO/">
+<meta property="og:image" content="https://SEU-DOMINIO/img/compartilhar.png">
 <link rel="icon" href="img/simbolo.svg">
 <link rel="preload" href="fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<div class="leitura" aria-hidden="true"><i></i></div>
 
 <header class="topo">
   <div class="topo-in">
@@ -803,8 +908,11 @@ botaoLetras.onclick = () => {
       <a href="#inicio">Início</a><a href="#materiais">Materiais</a><a href="#jogos">Jogos</a><a href="#sobre">Sobre</a>
       <span class="deslizante" aria-hidden="true"></span>
     </nav>
-    <button class="btn btn-cheio topo-contato" data-contato>Falar com a professora</button>
+    <div class="topo-acoes">
+      <button id="letras" aria-pressed="false" aria-label="Letras maiores" title="Letras maiores">A+</button>
+      <button class="btn btn-cheio topo-contato" data-contato>Falar com a professora</button>
     <button class="menu-btn" aria-expanded="false" aria-controls="menu"><span></span><span></span><b class="sr">Menu</b></button>
+    </div>
   </div>
 </header>
 
@@ -824,17 +932,12 @@ botaoLetras.onclick = () => {
         <div class="acoes">
           <a class="btn btn-claro" href="#materiais">Ver os materiais</a>
           <a class="link-claro" href="#sobre">Conhecer a professora</a>
-          <a class="insta" href="https://www.instagram.com/matematica_movimento/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg>Siga no Instagram</a>
         </div>
       </div>
       <svg class="hero-mao" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-4 2 108 116"><g fill="none" stroke="#FF8FA6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
 <path pathLength="1" d="M38 112 C36 100 30 94 22 86 L7 68 C2 61 11 53 18 59 L34 75 L34 18 C34 7 50 7 50 18 L50 58 C50 49 64 49 64 58 L64 63 C65 54 79 55 79 64 L79 68 L79 34 C79 24 94 24 94 34 L94 80 C94 98 84 106 82 112"/>
 <path pathLength="1" d="M50 58 L50 66 M64 61 L64 69 M34 75 C44 77 56 80 58 90"/></g></svg>
     </div>
-  </div>
-
-  <div class="faixa">
-    <p>Materiais para professores de surdos, para famílias e para estudantes.</p>
   </div>
 
   <article class="materia largura">
@@ -852,9 +955,9 @@ botaoLetras.onclick = () => {
   <div class="quem largura">
     <h2>Por onde você quer começar?</h2>
     <ul>
-      <li><a href="#materiais" data-publico="professores"><span>Sou professor(a)</span><em>Atividades para levar para a sala, com apoio visual.</em></a></li>
-      <li><a href="#materiais" data-publico="familias"><span>Sou da família</span><em>Ideias para aprender e brincar em casa.</em></a></li>
-      <li><a href="#materiais" data-publico="estudantes"><span>Sou estudante</span><em>Para praticar no seu ritmo.</em></a></li>
+      <li><a href="#materiais" data-publico="professores"><i aria-hidden="true"><b></b></i><span>Sou professor(a)</span><em>Atividades para levar para a sala, com apoio visual.</em></a></li>
+      <li><a href="#materiais" data-publico="familias"><i aria-hidden="true"><b></b><b></b></i><span>Sou da família</span><em>Ideias para aprender e brincar em casa.</em></a></li>
+      <li><a href="#materiais" data-publico="estudantes"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Sou estudante</span><em>Para praticar no seu ritmo.</em></a></li>
     </ul>
   </div>
 </section>
@@ -865,6 +968,16 @@ botaoLetras.onclick = () => {
       <h1>Materiais</h1>
       <p>Tudo em formato digital. Há materiais gratuitos e pagos.</p>
     </header>
+    <section class="impressos" aria-labelledby="impressos-t">
+      <h2 id="impressos-t">Materiais para impressão</h2>
+      <div class="filtros" role="group" aria-label="Escolher a área">
+        <button data-area="portugues" aria-pressed="true">Português</button>
+        <button data-area="matematica" aria-pressed="false">Matemática</button>
+        <button data-area="datas-comemorativas" aria-pressed="false">Datas comemorativas</button>
+      </div>
+      <ul id="impressos-lista" aria-live="polite"></ul>
+    </section>
+    <h2 class="mais">Mais materiais</h2>
     <div class="ferramentas">
       <div class="filtros" role="group" aria-label="Filtrar materiais">
         <button data-filtro="todos" aria-pressed="true">Todos</button>
@@ -888,7 +1001,6 @@ botaoLetras.onclick = () => {
     <header class="cab">
       <h1>Jogos em Libras</h1>
       <p>É aqui que você se diverte.</p>
-      <button id="letras" aria-pressed="false">Letras maiores</button>
     </header>
     <div id="jogos-lista"></div>
   </div>
@@ -930,38 +1042,11 @@ botaoLetras.onclick = () => {
 <div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div>
 <script src="js/materiais.js"></script>
 <script src="js/jogos.js"></script>
+<script src="js/impressos.js"></script>
 <script src="js/main.js"></script>
 <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer onload="new window.VLibras.Widget('https://vlibras.gov.br/app')"></script>
 </body>
 </html>
-</file>
-
-<file path="LEIA-ME.txt">
-MATEMÁTICA EM MOVIMENTO - site da Professora Ana Claudia
-
-Abrir: extraia o zip inteiro e abra o index.html.
-Publicar: envie a pasta para a Vercel, Netlify ou outra hospedagem.
-
-Editar materiais e contato: js/materiais.js
-  - whatsapp: preencha para o contato ir pelo WhatsApp
-  - MATERIAIS: título, texto, preço, público e amostra
-Editar textos das abas: index.html
-Logos (SVG): pasta img/
-  logo-redonda.svg            foto de perfil
-  logo-redonda-educacao.svg   versão "Educação em Movimento"
-  logo-horizontal.svg         fundo claro
-  logo-horizontal-clara.svg   fundo escuro
-  simbolo.svg                 ícone
-
-Antes de publicar:
-  [ ] Ana aprovar o texto "Sobre" (e o português das atividades)
-  [ ] Conferir os 2 materiais e a folha de exemplo (são provisórios)
-  [ ] Definir preços e forma de pagamento (o site ainda não cobra)
-  [ ] Testar o VLibras com o site no ar (precisa de internet)
-
-JOGOS: edite js/jogos.js (as instruções estão no topo do arquivo).
-  Fotos dos sinais: jogos/sinais/ (1.jpg, 2.jpg, 3.jpg, 4.jpg)
-  Jogos próprios em HTML: coloque na pasta jogos/ e publique o site de novo.
 </file>
 
 </files>

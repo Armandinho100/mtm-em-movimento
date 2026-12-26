@@ -87,6 +87,16 @@
       <h1>Materiais</h1>
       <p>Tudo em formato digital. Há materiais gratuitos e pagos.</p>
     </header>
+    <section class="impressos" aria-labelledby="impressos-t">
+      <h2 id="impressos-t">Materiais para impressão</h2>
+      <div class="filtros" role="group" aria-label="Escolher a área">
+        <button data-area="portugues" aria-pressed="true">Português</button>
+        <button data-area="matematica" aria-pressed="false">Matemática</button>
+        <button data-area="datas-comemorativas" aria-pressed="false">Datas comemorativas</button>
+      </div>
+      <ul id="impressos-lista" aria-live="polite"></ul>
+    </section>
+    <h2 class="mais">Mais materiais</h2>
     <div class="ferramentas">
       <div class="filtros" role="group" aria-label="Filtrar materiais">
         <button data-filtro="todos" aria-pressed="true">Todos</button>
@@ -151,6 +161,7 @@
 <div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div>
 <script src="js/materiais.js"></script>
 <script src="js/jogos.js"></script>
+<script src="js/impressos.js"></script>
 <script src="js/main.js"></script>
 <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer onload="new window.VLibras.Widget('https://vlibras.gov.br/app')"></script>
 </body>
