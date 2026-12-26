@@ -6,13 +6,19 @@
 <title>Matemática em Movimento | Professora Ana Claudia</title>
 <meta name="description" content="Materiais digitais para professores de surdos, famílias e estudantes, da professora Ana Claudia.">
 <meta name="theme-color" content="#CB0023">
+<!-- Troque SEU-DOMINIO pelo endereço do site publicado -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Matemática em Movimento | Professora Ana Claudia">
+<meta property="og:description" content="Materiais digitais de Matemática e Libras para professores, famílias e estudantes.">
+<meta property="og:url" content="https://SEU-DOMINIO/">
+<meta property="og:image" content="https://SEU-DOMINIO/img/compartilhar.png">
 <link rel="icon" href="img/simbolo.svg">
 <link rel="preload" href="fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<div class="leitura" aria-hidden="true"><i></i></div>
 
 <header class="topo">
   <div class="topo-in">
@@ -21,8 +27,11 @@
       <a href="#inicio">Início</a><a href="#materiais">Materiais</a><a href="#jogos">Jogos</a><a href="#sobre">Sobre</a>
       <span class="deslizante" aria-hidden="true"></span>
     </nav>
-    <button class="btn btn-cheio topo-contato" data-contato>Falar com a professora</button>
+    <div class="topo-acoes">
+      <button id="letras" aria-pressed="false" aria-label="Letras maiores" title="Letras maiores">A+</button>
+      <button class="btn btn-cheio topo-contato" data-contato>Falar com a professora</button>
     <button class="menu-btn" aria-expanded="false" aria-controls="menu"><span></span><span></span><b class="sr">Menu</b></button>
+    </div>
   </div>
 </header>
 
@@ -42,17 +51,12 @@
         <div class="acoes">
           <a class="btn btn-claro" href="#materiais">Ver os materiais</a>
           <a class="link-claro" href="#sobre">Conhecer a professora</a>
-          <a class="insta" href="https://www.instagram.com/matematica_movimento/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg>Siga no Instagram</a>
         </div>
       </div>
       <svg class="hero-mao" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-4 2 108 116"><g fill="none" stroke="#FF8FA6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
 <path pathLength="1" d="M38 112 C36 100 30 94 22 86 L7 68 C2 61 11 53 18 59 L34 75 L34 18 C34 7 50 7 50 18 L50 58 C50 49 64 49 64 58 L64 63 C65 54 79 55 79 64 L79 68 L79 34 C79 24 94 24 94 34 L94 80 C94 98 84 106 82 112"/>
 <path pathLength="1" d="M50 58 L50 66 M64 61 L64 69 M34 75 C44 77 56 80 58 90"/></g></svg>
     </div>
-  </div>
-
-  <div class="faixa">
-    <p>Materiais para professores de surdos, para famílias e para estudantes.</p>
   </div>
 
   <article class="materia largura">
@@ -70,9 +74,9 @@
   <div class="quem largura">
     <h2>Por onde você quer começar?</h2>
     <ul>
-      <li><a href="#materiais" data-publico="professores"><span>Sou professor(a)</span><em>Atividades para levar para a sala, com apoio visual.</em></a></li>
-      <li><a href="#materiais" data-publico="familias"><span>Sou da família</span><em>Ideias para aprender e brincar em casa.</em></a></li>
-      <li><a href="#materiais" data-publico="estudantes"><span>Sou estudante</span><em>Para praticar no seu ritmo.</em></a></li>
+      <li><a href="#materiais" data-publico="professores"><i aria-hidden="true"><b></b></i><span>Sou professor(a)</span><em>Atividades para levar para a sala, com apoio visual.</em></a></li>
+      <li><a href="#materiais" data-publico="familias"><i aria-hidden="true"><b></b><b></b></i><span>Sou da família</span><em>Ideias para aprender e brincar em casa.</em></a></li>
+      <li><a href="#materiais" data-publico="estudantes"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Sou estudante</span><em>Para praticar no seu ritmo.</em></a></li>
     </ul>
   </div>
 </section>
@@ -106,7 +110,6 @@
     <header class="cab">
       <h1>Jogos em Libras</h1>
       <p>É aqui que você se diverte.</p>
-      <button id="letras" aria-pressed="false">Letras maiores</button>
     </header>
     <div id="jogos-lista"></div>
   </div>

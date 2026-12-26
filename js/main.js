@@ -1,6 +1,5 @@
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const reduzido = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- abas ---------- */
 history.scrollRestoration = "manual";
@@ -42,12 +41,10 @@ botaoMenu.onclick = () => alternarMenu(!menu.classList.contains("aberto"));
 menu.addEventListener("click", e => { if (e.target.closest("a,button")) fecharMenu(); });
 addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("aberto")) { fecharMenu(); botaoMenu.focus(); } });
 
-/* ---------- topo que desliza + progresso de leitura ---------- */
-const topo = $(".topo"), barra = $(".leitura i");
+/* ---------- topo que desliza ---------- */
+const topo = $(".topo");
 let antes = 0;
 function aoRolar() {
-  const max = document.documentElement.scrollHeight - innerHeight;
-  barra.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
   topo.classList.toggle("some", scrollY > antes && scrollY > 200 && !topo.contains(document.activeElement));
   antes = scrollY;
 }
@@ -70,7 +67,9 @@ lista.innerHTML = MATERIAIS.map(m => `<li class="item" data-id="${m.id}">
   <div class="folha" aria-hidden="true">${m.simbolo}</div>
   <div><h2>${m.titulo}</h2><p>${m.texto}</p><p class="preco">${m.preco}</p></div>
   <div class="item-acoes">
-    <button class="btn btn-cheio ${m.amostra ? "progresso" : ""}" data-pegar="${m.id}">${m.amostra ? "Abrir folha de exemplo" : "Quero este material"}</button>
+    ${m.amostra
+      ? `<a class="btn btn-cheio" href="${m.amostra}" target="_blank" rel="noopener">Abrir folha de exemplo</a>`
+      : `<button class="btn btn-cheio" data-pegar="${m.id}">Quero este material</button>`}
     ${coracao(m)}
   </div></li>`).join("");
 
@@ -121,17 +120,7 @@ lista.addEventListener("click", e => {
   }
   if (p) {
     const m = MATERIAIS.find(x => x.id === p.dataset.pegar);
-    if (!m.amostra) return abrirContato(`Olá, professora! Tenho interesse no material "${m.titulo}".`);
-    // botão vira barra de progresso e depois vira link
-    p.classList.add("indo");
-    p.textContent = "Preparando…";
-    setTimeout(() => {
-      const a = document.createElement("a");
-      a.className = "btn btn-claro progresso";
-      a.style.borderColor = "#CB0023";
-      a.href = m.amostra; a.target = "_blank"; a.textContent = "Pronto! Abrir folha";
-      p.replaceWith(a); a.focus();
-    }, reduzido ? 0 : 1500);
+    abrirContato(`Olá, professora! Tenho interesse no material "${m.titulo}".`);
   }
 });
 
@@ -198,12 +187,27 @@ JOGOS.forEach(j => {
   bloco.className = "jogo";
   bloco.innerHTML = `<h2>${j.titulo}</h2><p>${j.texto}</p><div></div>`;
   const caixa = bloco.lastElementChild;
-  if (j.tipo === "memoria") memoria(j, caixa);
+  if (j.tipo === "memoria") {
+    // o jogo só aparece quando todas as fotos dos sinais existem
+    caixa.innerHTML = `<p>Carregando…</p>`;
+    Promise.all(j.pares.map(p => new Promise((ok, falha) => {
+      const img = new Image();
+      img.onload = ok; img.onerror = falha; img.src = p.sinal;
+    }))).then(() => memoria(j, caixa),
+      () => caixa.innerHTML = `<p class="aviso-jogo">Em breve: estamos preparando as fotos dos sinais.</p>`);
+  }
   else caixa.innerHTML = `<a class="btn btn-cheio" href="${j.endereco}" target="_blank" rel="noopener">Jogar</a>`;
   areaJogos.append(bloco);
 });
 const botaoLetras = $("#letras");
-botaoLetras.onclick = () => {
-  const grande = document.documentElement.classList.toggle("letras-grandes");
+function letras(grande) {
+  document.documentElement.classList.toggle("letras-grandes", grande);
   botaoLetras.setAttribute("aria-pressed", grande);
+  moverRisco();
+}
+botaoLetras.onclick = () => {
+  const grande = !document.documentElement.classList.contains("letras-grandes");
+  letras(grande);
+  try { localStorage.setItem("letras", grande ? "1" : ""); } catch {}
 };
+try { if (localStorage.getItem("letras")) letras(true); } catch {}
