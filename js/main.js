@@ -166,3 +166,28 @@ botaoLetras.onclick = () => {
   try { localStorage.setItem("letras", grande ? "1" : ""); } catch {}
 };
 try { if (localStorage.getItem("letras")) letras(true); } catch {}
+
+/* ---------- VLibras: só carrega quando a pessoa toca no botão ---------- */
+const botaoLibras = $("#vlibras");
+botaoLibras.onclick = () => {
+  botaoLibras.disabled = true;
+  botaoLibras.textContent = "Abrindo…";
+  const script = document.createElement("script");
+  script.src = "https://vlibras.gov.br/app/vlibras-plugin.js";
+  script.onerror = () => {
+    script.remove();
+    botaoLibras.disabled = false;
+    botaoLibras.textContent = "Tentar de novo";
+  };
+  script.onload = () => {
+    document.body.insertAdjacentHTML("beforeend", '<div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div>');
+    const antes = window.onload;
+    new window.VLibras.Widget("https://vlibras.gov.br/app");
+    // algumas versões do VLibras esperam a página carregar, o que já aconteceu
+    if (window.onload !== antes) window.onload();
+    if (window.VLibrasWidget?.open) window.VLibrasWidget.open();
+    else setTimeout(() => $("[vw-access-button]").click(), 500);
+    botaoLibras.remove();
+  };
+  document.body.append(script);
+};
