@@ -55,19 +55,28 @@ topo.addEventListener("focusin", () => topo.classList.remove("some"));
 const SIMBOLOS = { portugues: "Aa", matematica: "123", "datas-comemorativas": "★" };
 function mostrarArea(area) {
   $$("[data-area]").forEach(b => b.setAttribute("aria-pressed", b.dataset.area === area));
-  const itens = IMPRESSOS.filter(a => a.area === area);
+  // arquivos com o mesmo nome (ex.: PDF e Word) ficam no mesmo cartão, PDF primeiro
+  const grupos = {};
+  IMPRESSOS.filter(a => a.area === area).forEach(a => (grupos[a.titulo] ||= []).push(a));
+  const itens = Object.values(grupos);
   const ul = $("#impressos-lista");
-  ul.replaceChildren(...itens.map(a => {
+  ul.replaceChildren(...itens.map(arquivos => {
     const li = document.createElement("li");
     li.className = "cartao";
-    li.innerHTML = `<div class="capa-mat" aria-hidden="true"><b></b></div><div class="info"><h2></h2><p></p><small></small><a class="btn btn-cheio" download>Baixar para imprimir</a></div>`;
+    li.innerHTML = `<div class="capa-mat" aria-hidden="true"><b></b></div><div class="info"><h2></h2><p></p><div class="baixar"></div></div>`;
     $("b", li).textContent = SIMBOLOS[area];
-    $("h2", li).textContent = a.titulo;
-    $("p", li).textContent = a.descricao || "";
-    $("small", li).textContent = `${/^docx?$/i.test(a.tipo) ? "Word" : a.tipo} · ${a.mb ? String(a.mb).replace(".", ",") + " MB" : "menos de 0,1 MB"}`;
-    const link = $("a", li);
-    link.href = `materiais/${a.area}/${encodeURIComponent(a.arquivo)}`;
-    link.setAttribute("aria-label", "Baixar " + a.titulo);
+    $("h2", li).textContent = arquivos[0].titulo;
+    $("p", li).textContent = (arquivos.find(a => a.descricao) || {}).descricao || "";
+    arquivos.sort((x, y) => (y.tipo === "PDF") - (x.tipo === "PDF")).forEach((a, i) => {
+      const nome = /^docx?$/i.test(a.tipo) ? "Word" : a.tipo;
+      const link = document.createElement("a");
+      link.className = i ? "btn" : "btn btn-cheio";
+      link.href = `materiais/${a.area}/${encodeURIComponent(a.arquivo)}`;
+      link.download = a.arquivo;
+      link.textContent = `Baixar ${nome} (${a.mb ? String(a.mb).replace(".", ",") : "0,1"} MB)`;
+      link.setAttribute("aria-label", `Baixar ${a.titulo} em ${nome}`);
+      $(".baixar", li).append(link);
+    });
     return li;
   }));
   if (!itens.length) ul.innerHTML = `<li class="nada">Em breve: novos materiais nesta área.</li>`;
