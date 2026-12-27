@@ -1,2 +1,2 @@
-Coloque aqui as fotos dos sinais, de 0.jpg até 10.jpg (11 fotos).
-O jogo aparece sozinho quando todas estiverem na pasta.
+0.jpg a 10.jpg: fotos dos sinais.
+numero-0.jpg a numero-10.jpg: cartas com os números.

@@ -107,7 +107,7 @@ const areaJogos = $("#jogos-lista");
 function memoria(jogo, caixa) {
   const cartas = jogo.pares.flatMap((p, i) => [
     { i, html: `<img src="${p.sinal}" alt="Sinal de ${p.nome} em Libras">`, nome: "Sinal de " + p.nome },
-    { i, html: `<strong>${p.nome}</strong><span aria-hidden="true">${p.desenho || ""}</span>`, nome: "Número " + p.nome }
+    { i, html: p.carta ? `<img src="${p.carta}" alt="Número ${p.nome}">` : `<strong>${p.nome}</strong><span aria-hidden="true">${p.desenho || ""}</span>`, nome: "Número " + p.nome }
   ]).sort(() => Math.random() - .5);
   caixa.innerHTML = `<p class="aviso-jogo" role="status">Toque em duas cartas. Sem pressa.</p>
     <div class="cartas">${cartas.map((c, n) => `<button class="carta" data-n="${n}" aria-label="Carta ${n + 1}, fechada">?</button>`).join("")}</div>
