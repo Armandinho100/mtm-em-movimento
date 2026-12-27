@@ -1,1 +1,2 @@
-Coloque aqui as fotos: 1.jpg, 2.jpg, 3.jpg, 4.jpg
+Coloque aqui as fotos dos sinais, de 0.jpg até 10.jpg (11 fotos).
+O jogo aparece sozinho quando todas estiverem na pasta.

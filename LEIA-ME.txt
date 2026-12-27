@@ -1,11 +1,19 @@
 MATEMÁTICA EM MOVIMENTO - site da Professora Ana Claudia
 
-Abrir: extraia o zip inteiro e abra o index.html.
-Publicar: envie a pasta para a Vercel, Netlify ou outra hospedagem.
+COMANDOS (terminal do VS Code, dentro da pasta do site)
+  Ver o site:                 start index.html
+  Atualizar os materiais:     node atualizar-materiais.js
+  Salvar no GitHub:           git add .
+                              git commit -m "Atualiza o site"
+                              git push
+  Publicar na Vercel:         npx vercel --prod
 
-Editar materiais e contato: js/materiais.js
-  - whatsapp: preencha para o contato ir pelo WhatsApp
-  - MATERIAIS: título, texto, preço, público e amostra
+MATERIAIS PARA IMPRESSÃO
+  Coloque os arquivos em materiais/portugues, materiais/matematica ou
+  materiais/datas-comemorativas e rode o comando de atualizar.
+
+Contato (Instagram): js/materiais.js
+Descrição de cada arquivo: materiais/descricoes.json
 Editar textos das abas: index.html
 Logos (SVG): pasta img/
   logo-redonda.svg            foto de perfil
@@ -16,10 +24,9 @@ Logos (SVG): pasta img/
 
 Antes de publicar:
   [ ] Ana aprovar o texto "Sobre" (e o português das atividades)
-  [ ] Conferir os 2 materiais e a folha de exemplo (são provisórios)
-  [ ] Definir preços e forma de pagamento (o site ainda não cobra)
+  [ ] Confirmar que os arquivos para baixar podem ser gratuitos
   [ ] Testar o VLibras com o site no ar (precisa de internet)
 
 JOGOS: edite js/jogos.js (as instruções estão no topo do arquivo).
-  Fotos dos sinais: jogos/sinais/ (1.jpg, 2.jpg, 3.jpg, 4.jpg)
+  Fotos dos sinais: jogos/sinais/ (0.jpg até 10.jpg)
   Jogos próprios em HTML: coloque na pasta jogos/ e publique o site de novo.

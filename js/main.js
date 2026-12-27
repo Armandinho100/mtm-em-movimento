@@ -51,113 +51,39 @@ function aoRolar() {
 addEventListener("scroll", aoRolar, { passive: true });
 topo.addEventListener("focusin", () => topo.classList.remove("some"));
 
-/* ---------- materiais ---------- */
-let salvos = [];
-try { salvos = JSON.parse(localStorage.getItem("salvos")) || []; } catch {}
-let filtro = "todos";
-const lista = $("#lista"), campo = $("#busca");
-const limpar = t => t.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
-const forma = "M24 41S5 30 5 17C5 11 9.500 7 15 7c4 0 7.500 2.200 9 5.500C25.500 9.200 29 7 33 7c5.500 0 10 4 10 10 0 13-19 24-19 24Z";
-const coracao = m => `<button class="coracao" data-salvar="${m.id}" aria-pressed="${salvos.includes(m.id)}" aria-label="Salvar ${m.titulo}">
-  <svg viewBox="0 0 48 48" aria-hidden="true"><clipPath id="c-${m.id}"><path d="${forma}"/></clipPath>
-  <g clip-path="url(#c-${m.id})"><g class="liq"><path class="onda" fill="#CB0023" d="M0 9q3-4 6 0t6 0 6 0 6 0 6 0 6 0 6 0 6 0 6 0 6 0V48H0Z"/></g></g>
-  <path d="${forma}" fill="none" stroke="#CB0023" stroke-width="3"/></svg></button>`;
-
-lista.innerHTML = MATERIAIS.map(m => `<li class="item" data-id="${m.id}">
-  <div class="folha" aria-hidden="true">${m.simbolo}</div>
-  <div><h2>${m.titulo}</h2><p>${m.texto}</p><p class="preco">${m.preco}</p></div>
-  <div class="item-acoes">
-    ${m.amostra
-      ? `<a class="btn btn-cheio" href="${m.amostra}" target="_blank" rel="noopener">Abrir folha de exemplo</a>`
-      : `<button class="btn btn-cheio" data-pegar="${m.id}">Quero este material</button>`}
-    ${coracao(m)}
-  </div></li>`).join("");
-
-function filtrar() {
-  const termo = limpar(campo.value.trim());
-  let n = 0;
-  MATERIAIS.forEach(m => {
-    const ok = (filtro === "todos" || (filtro === "salvos" ? salvos.includes(m.id) : m.publico.includes(filtro)))
-      && limpar(m.titulo + " " + m.texto).includes(termo);
-    $(`.item[data-id="${m.id}"]`).hidden = !ok;
-    n += ok;
-  });
-  $("#qtd").textContent = salvos.length;
-  const vazio = $("#vazio");
-  vazio.hidden = n > 0;
-  vazio.textContent = filtro === "salvos" && !termo
-    ? "Toque no coração de um material para guardá-lo aqui."
-    : "Nenhum material encontrado. Tente outra palavra ou escolha “Todos”.";
-}
-function escolher(f) {
-  filtro = f;
-  $$("[data-filtro]").forEach(b => b.setAttribute("aria-pressed", b.dataset.filtro === f));
-  filtrar();
-}
-$$("[data-filtro]").forEach(b => b.onclick = () => escolher(b.dataset.filtro));
-$$("[data-publico]").forEach(a => a.addEventListener("click", () => { campo.value = ""; escolher(a.dataset.publico); }));
-campo.addEventListener("input", filtrar);
-
-const busca = $(".busca"), lupa = $(".lupa");
-function alternarBusca(abrir) {
-  busca.classList.toggle("aberta", abrir);
-  lupa.setAttribute("aria-expanded", abrir);
-  lupa.setAttribute("aria-label", abrir ? "Fechar busca" : "Abrir busca");
-  campo.tabIndex = abrir ? 0 : -1;
-  if (abrir) campo.focus(); else { campo.value = ""; filtrar(); }
-}
-lupa.onclick = () => alternarBusca(!busca.classList.contains("aberta"));
-campo.onkeydown = e => { if (e.key === "Escape") { alternarBusca(false); lupa.focus(); } };
-
-lista.addEventListener("click", e => {
-  const s = e.target.closest("[data-salvar]"), p = e.target.closest("[data-pegar]");
-  if (s) {
-    const id = s.dataset.salvar;
-    salvos = salvos.includes(id) ? salvos.filter(x => x !== id) : [...salvos, id];
-    s.setAttribute("aria-pressed", salvos.includes(id));
-    try { localStorage.setItem("salvos", JSON.stringify(salvos)); } catch {}
-    filtrar();
-  }
-  if (p) {
-    const m = MATERIAIS.find(x => x.id === p.dataset.pegar);
-    abrirContato(`Olá, professora! Tenho interesse no material "${m.titulo}".`);
-  }
-});
-
 /* ---------- materiais para impressão ---------- */
+const SIMBOLOS = { portugues: "Aa", matematica: "123", "datas-comemorativas": "★" };
 function mostrarArea(area) {
   $$("[data-area]").forEach(b => b.setAttribute("aria-pressed", b.dataset.area === area));
   const itens = IMPRESSOS.filter(a => a.area === area);
   const ul = $("#impressos-lista");
   ul.replaceChildren(...itens.map(a => {
     const li = document.createElement("li");
-    li.innerHTML = `<b aria-hidden="true"></b><span><strong></strong><small></small></span><a class="btn btn-cheio" download>Baixar</a>`;
-    $("b", li).textContent = a.tipo.slice(0, 4);
-    $("strong", li).textContent = a.titulo;
-    $("small", li).textContent = `${a.tipo} · ${a.mb ? String(a.mb).replace(".", ",") + " MB" : "menos de 0,1 MB"}`;
+    li.className = "cartao";
+    li.innerHTML = `<div class="capa-mat" aria-hidden="true"><b></b></div><div class="info"><h2></h2><p></p><small></small><a class="btn btn-cheio" download>Baixar para imprimir</a></div>`;
+    $("b", li).textContent = SIMBOLOS[area];
+    $("h2", li).textContent = a.titulo;
+    $("p", li).textContent = a.descricao || "";
+    $("small", li).textContent = `${/^docx?$/i.test(a.tipo) ? "Word" : a.tipo} · ${a.mb ? String(a.mb).replace(".", ",") + " MB" : "menos de 0,1 MB"}`;
     const link = $("a", li);
     link.href = `materiais/${a.area}/${encodeURIComponent(a.arquivo)}`;
     link.setAttribute("aria-label", "Baixar " + a.titulo);
     return li;
   }));
-  if (!itens.length) ul.innerHTML = `<li>Em breve: novos materiais nesta área.</li>`;
+  if (!itens.length) ul.innerHTML = `<li class="nada">Em breve: novos materiais nesta área.</li>`;
 }
 $$("[data-area]").forEach(b => b.onclick = () => mostrarArea(b.dataset.area));
+$$("[data-abrir]").forEach(a => a.addEventListener("click", () => mostrarArea(a.dataset.abrir)));
 mostrarArea("portugues");
 
 /* ---------- contato ---------- */
 const janela = $("#contato"), msg = $("#msg"), aviso = $(".aviso");
-if (CONFIG.whatsapp) {
-  $("#enviar").textContent = "Enviar pelo WhatsApp";
-  $("#contato p").textContent = "Escreva sua mensagem e envie pelo WhatsApp.";
-}
 function abrirContato(texto) {
   msg.value = texto; aviso.textContent = ""; janela.showModal();
 }
 $$("[data-contato]").forEach(b => b.addEventListener("click", () => abrirContato("Olá, professora Ana Claudia!")));
 $("#fechar").onclick = () => janela.close();
 $("#enviar").onclick = async () => {
-  if (CONFIG.whatsapp) return void open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg.value)}`, "_blank", "noopener");
   const copia = navigator.clipboard?.writeText(msg.value);
   open(`https://ig.me/m/${CONFIG.instagram}`, "_blank", "noopener");
   try { if (!copia) throw 0; await copia; aviso.textContent = "Mensagem copiada. Cole na conversa do Instagram."; }
@@ -165,7 +91,6 @@ $("#enviar").onclick = async () => {
 };
 
 $("#ano").textContent = new Date().getFullYear();
-filtrar();
 abrirPagina(true);
 
 /* ---------- jogos ---------- */

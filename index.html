@@ -74,9 +74,9 @@
   <div class="quem largura">
     <h2>Por onde você quer começar?</h2>
     <ul>
-      <li><a href="#materiais" data-publico="professores"><i aria-hidden="true"><b></b></i><span>Sou professor(a)</span><em>Atividades para levar para a sala, com apoio visual.</em></a></li>
-      <li><a href="#materiais" data-publico="familias"><i aria-hidden="true"><b></b><b></b></i><span>Sou da família</span><em>Ideias para aprender e brincar em casa.</em></a></li>
-      <li><a href="#materiais" data-publico="estudantes"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Sou estudante</span><em>Para praticar no seu ritmo.</em></a></li>
+      <li><a href="#materiais" data-abrir="portugues"><i aria-hidden="true">Aa</i><span>Português</span><em>Leitura e escrita com apoio visual.</em></a></li>
+      <li><a href="#materiais" data-abrir="matematica"><i aria-hidden="true">123</i><span>Matemática</span><em>Números e jogos com sinais em Libras.</em></a></li>
+      <li><a href="#materiais" data-abrir="datas-comemorativas"><i aria-hidden="true">★</i><span>Datas comemorativas</span><em>Atividades para celebrar o ano todo.</em></a></li>
     </ul>
   </div>
 </section>
@@ -85,10 +85,9 @@
   <div class="largura">
     <header class="cab">
       <h1>Materiais</h1>
-      <p>Tudo em formato digital. Há materiais gratuitos e pagos.</p>
+      <p>Escolha a área, baixe e imprima.</p>
     </header>
-    <section class="impressos" aria-labelledby="impressos-t">
-      <h2 id="impressos-t">Materiais para impressão</h2>
+    <section class="impressos" aria-label="Materiais para impressão">
       <div class="filtros" role="group" aria-label="Escolher a área">
         <button data-area="portugues" aria-pressed="true">Português</button>
         <button data-area="matematica" aria-pressed="false">Matemática</button>
@@ -96,22 +95,6 @@
       </div>
       <ul id="impressos-lista" aria-live="polite"></ul>
     </section>
-    <h2 class="mais">Mais materiais</h2>
-    <div class="ferramentas">
-      <div class="filtros" role="group" aria-label="Filtrar materiais">
-        <button data-filtro="todos" aria-pressed="true">Todos</button>
-        <button data-filtro="professores" aria-pressed="false">Professores</button>
-        <button data-filtro="familias" aria-pressed="false">Famílias</button>
-        <button data-filtro="estudantes" aria-pressed="false">Estudantes</button>
-        <button data-filtro="salvos" aria-pressed="false">Salvos <span id="qtd">0</span></button>
-      </div>
-      <div class="busca">
-        <input id="busca" type="search" placeholder="Buscar material" aria-label="Buscar material" tabindex="-1">
-        <button class="lupa" aria-label="Abrir busca" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
-      </div>
-    </div>
-    <ul class="lista" id="lista" aria-live="polite"></ul>
-    <p class="vazio" id="vazio" hidden></p>
   </div>
 </section>
 

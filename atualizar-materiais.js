@@ -2,6 +2,8 @@
 // Lê as pastas em materiais/ e recria a lista que aparece no site.
 const fs = require("fs"), path = require("path");
 const lista = [];
+let descricoes = {};
+try { descricoes = JSON.parse(fs.readFileSync(path.join(__dirname, "materiais", "descricoes.json"), "utf8")); } catch {}
 for (const area of ["portugues", "matematica", "datas-comemorativas"]) {
   const pasta = path.join(__dirname, "materiais", area);
   fs.mkdirSync(pasta, { recursive: true });
@@ -9,7 +11,7 @@ for (const area of ["portugues", "matematica", "datas-comemorativas"]) {
     const info = fs.statSync(path.join(pasta, nome));
     if (!info.isFile() || nome === "LEIA.txt" || /^(\.|~\$)|^(desktop\.ini|thumbs\.db)$/i.test(nome)) continue;
     const ext = path.extname(nome);
-    lista.push({ area, arquivo: nome, titulo: path.basename(nome, ext).replace(/[-_]+/g, " "),
+    lista.push({ area, arquivo: nome, descricao: descricoes[nome] || "", titulo: path.basename(nome, ext).replace(/[-_]+/g, " "),
       tipo: ext.slice(1).toUpperCase() || "ARQUIVO", mb: +(info.size / 1048576).toFixed(1) });
   }
 }
