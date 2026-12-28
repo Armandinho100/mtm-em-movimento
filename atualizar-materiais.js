@@ -11,7 +11,7 @@ for (const area of ["portugues", "matematica", "datas-comemorativas"]) {
     const info = fs.statSync(path.join(pasta, nome));
     if (!info.isFile() || nome === "LEIA.txt" || /^(\.|~\$)|^(desktop\.ini|thumbs\.db)$/i.test(nome)) continue;
     const ext = path.extname(nome);
-    lista.push({ area, arquivo: nome, descricao: descricoes[nome] || "", titulo: path.basename(nome, ext).replace(/[-_]+/g, " "),
+    lista.push({ area, arquivo: nome, descricao: descricoes[nome] || "", titulo: path.basename(nome, ext).replace(/[ _-]compressed$/i, "").replace(/[-_]+/g, " "),
       tipo: ext.slice(1).toUpperCase() || "ARQUIVO", mb: +(info.size / 1048576).toFixed(1) });
   }
 }

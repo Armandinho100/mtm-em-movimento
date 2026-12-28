@@ -10,14 +10,6 @@ const IMPRESSOS = [
   },
   {
     "area": "matematica",
-    "arquivo": "Jogo dos NÃºmeros.pdf",
-    "descricao": "",
-    "titulo": "Jogo dos NÃºmeros",
-    "tipo": "PDF",
-    "mb": 0.2
-  },
-  {
-    "area": "matematica",
     "arquivo": "Jogo dos Números.pdf",
     "descricao": "Jogo da memória com os números de 0 a 10 em Libras, para imprimir e recortar.",
     "titulo": "Jogo dos Números",
